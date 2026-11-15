@@ -74,7 +74,7 @@ With the MEG recording and the participant screen connected:
     cd ~/valmap-lab
     bash run_session.sh meg 2>&1 | tee ~/valmap_TEST_$(date +%F_%H%M).log
 
-In the dialog: session MEG, part Localizer, code `TEST`, N `1`, any age. Run one or two blocks,
+In the dialog: session MEG, part Localizer, N `1`. Run one or two blocks,
 then quit with Esc. Start again with part Main task. Check:
 
 - [ ] The task appears full screen on the **participant's** screen. If it opens on the control
@@ -98,10 +98,10 @@ Afterwards delete the TEST files in `Localizer_MEG/data/`, `main_task/src/psycho
    each button once, `cd ..`.
 3. **Localizer** (about 43 min, 6 blocks):
 
-       bash run_session.sh meg 2>&1 | tee ~/valmap_CODE_loc.log
+       bash run_session.sh meg 2>&1 | tee ~/valmap_nNN_loc.log
 
-   Dialog: MEG, Localizer, the participant code (e.g. `27985.cb`, as in their online link), N from
-   the subject sheet, age, gender, handedness. Before each block an operator screen (space), then
+   Dialog: MEG, Localizer, N from the subject sheet (the MEG dialog has no participant code field:
+   the MEG keeps no code, its files carry only `n-NN`; no age, gender or handedness either). Before each block an operator screen (space), then
    the waiting screen: start the MEG acquisition, then press `t`.
 4. **Main task** (about 44 min, 6 blocks of about 6.5 to 8 min with 5 s rests; the same
    fixation intervals as in the MRI, all precomputed in the design; each block ends on a 7 s

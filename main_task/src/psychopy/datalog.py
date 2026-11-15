@@ -1,7 +1,7 @@
 """
 Crash-safe output: ONE file per subject (decided 2026-09-10).
 
-`n-<NN>_sub-<code>_task-gridvalstruct_<stamp>[_dryrun].tsv` (N the schedule = subject number; the
+`n-<NN>_sub-<code>_task-gridvalstruct_<stamp>[_dryrun].tsv`, MEG `n-<NN>_task-...` with no code (N the schedule = subject number; the
 n- prefix since 2026-11-09) holds everything: a few `meta` rows at the
 top (the session facts that never change), then one row per screen change for the whole session
 in time order, with the answer on the `response` rows, and `session_end` rows at the bottom. It
@@ -113,8 +113,10 @@ class DataLogger:
         self.stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         suffix = "_dryrun" if dry_run else ""
         # n-NN first (user, 2026-11-09): the subject number N sorts the files of all tasks
-        self.path = cfg.DATA_DIR / (f"n-{int(schedule_number):02d}_sub-{participant}_task-{cfg.TASK_NAME}_"
-                                    f"{self.stamp}{suffix}.tsv")
+        # MEG (2026-11-15): participant is just "n-NN", no code, so the name is n-NN_task-...
+        n = f"n-{int(schedule_number):02d}"
+        prefix = n if participant == n else f"{n}_sub-{participant}"
+        self.path = cfg.DATA_DIR / f"{prefix}_task-{cfg.TASK_NAME}_{self.stamp}{suffix}.tsv"
         self._fh = open(self.path, "w", newline="", encoding="utf-8")
         self._writer = csv.DictWriter(self._fh, fieldnames=EVENTS_COLUMNS, delimiter="\t",
                                       restval=NA, extrasaction="ignore")

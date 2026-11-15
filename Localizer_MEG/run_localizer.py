@@ -29,12 +29,12 @@ and the marker code sent.
 Run (PsychoPy's own Python, as the main task):
   export PYTHONHOME=/Applications/PsychoPy.app/Contents/Resources
   PY=/Applications/PsychoPy.app/Contents/MacOS/python
-  $PY run_localizer.py --design 1 --participant FaRe1995 --marker-backend parallel
+  $PY run_localizer.py --design 1 --marker-backend parallel
 
 In the MEG lab (Linux PC "faecherfisch", PsychoPy installed there; use its python, no PYTHONHOME):
-  python run_localizer.py --design 1 --participant FaRe1995 --marker-backend parallel --button-box
+  python run_localizer.py --design 1 --marker-backend parallel --button-box
   python test_meg_io.py          # first: check codes reach the MEG and read the button bytes
-  $PY run_localizer.py --design 1 --participant FaRe1995 --start-block 4   # after a crash
+  $PY run_localizer.py --design 1 --start-block 4   # after a crash
   python3 run_localizer.py --design 1 --plan-only        # check + timing plan, no window
   $PY run_localizer.py --design 1 --dry-run --keyboard-backend event   # fast-forward, simulated answers
   $PY run_localizer.py --design 900 --dry-run --real-time --keyboard-backend event   # timing test
@@ -472,20 +472,19 @@ def probe_code(r):
 # Session
 # ---------------------------------------------------------------------------
 
-def file_prefix(subj_id, design):
-    """n-NN_sub-CODE, the start of every data file name (user, 2026-11-09): N the design = subject
-    number, so the files of all tasks sort by subject; CODE the participant code (sub-NNN without one)."""
-    code = subj_id if subj_id.startswith("sub-") else f"sub-{subj_id}"
-    return f"n-{int(design):02d}_{code}"
+def file_prefix(design):
+    """n-NN, the start of every data file name: N the design = subject number, so the files of all
+    tasks sort by subject. Since 2026-11-15 the MEG keeps no participant code, neither in the file
+    name (n-NN_sub-CODE before) nor in the file (subj_id is n-NN)."""
+    return f"n-{int(design):02d}"
 
 
 def earlier_probe_results(subj_id, design, start_block):
     """Probe outcomes of blocks before `start_block` from this participant's earlier runs, so the
     bonus after a restart still counts them (latest file wins per trial)."""
     results = {}
-    # the files since 2026-11-09 (n-NN_sub-CODE_...) and before (CODE_...)
-    paths = set(cfg.DATA_DIR.glob(f"{file_prefix(subj_id, design)}_design-{design}_localizer_meg_*.tsv"))
-    paths |= set(cfg.DATA_DIR.glob(f"{subj_id}_design-{design}_localizer_meg_*.tsv"))
+    # n-NN_design-... since 2026-11-15, n-NN_sub-CODE_design-... before (the same subject number)
+    paths = set(cfg.DATA_DIR.glob(f"{file_prefix(design)}_*design-{design}_localizer_meg_*.tsv"))
     for p in sorted(paths):
         for row in csv.DictReader(open(p, encoding="utf-8"), delimiter="\t"):
             if row["event"] == "probe" and row["block"] and int(row["block"]) < start_block:
@@ -514,10 +513,10 @@ def run(args):
     if args.keyboard_backend:
         cfg.KEYBOARD_BACKEND = args.keyboard_backend
     cfg.DATA_DIR.mkdir(exist_ok=True)
-    subj = args.participant or f"sub-{int(args.design):03d}"
-    # the participant database code (2026-10-28, e.g. 27985.cb), the same in every session
-    if not re.fullmatch(r"[A-Za-z0-9.\-]+", subj):
-        sys.exit(f"--participant {subj!r}: only letters, digits and dots, e.g. 27985.cb")
+    # no participant code in the MEG (2026-11-15): the file and its name carry only n-NN
+    if args.participant:
+        print("--participant is ignored: the MEG keeps no participant code, only the subject number")
+    subj = file_prefix(args.design)
     design = f"{int(args.design):03d}"
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     tag = "_dryrun" if args.dry_run else ""
@@ -535,7 +534,7 @@ def run(args):
     if cfg.BUTTON_BOX:
         from responses import make_button_box
         buttons = make_button_box()
-    log = Logger(cfg.DATA_DIR / f"{file_prefix(subj, design)}_design-{design}_localizer_meg_{stamp}{tag}.tsv", subj, design)
+    log = Logger(cfg.DATA_DIR / f"{file_prefix(design)}_design-{design}_localizer_meg_{stamp}{tag}.tsv", subj, design)
     for k, v in (("design_file", path.name), ("start_block", args.start_block),
                  ("dry_run", int(args.dry_run)), ("keyboard_backend", cfg.KEYBOARD_BACKEND),
                  ("marker_backend", cfg.MARKER_BACKEND), ("marker_fallback", int(marker.is_fallback)),
@@ -640,7 +639,7 @@ def run(args):
         on, dur = pres.present(cfg.FINAL_FIXATION, pres.fixation.draw)
         bonus = bonus_percent(outcomes.values())
         log.meta("bonus_percent", bonus)
-        bonus_file = cfg.DATA_DIR / f"{file_prefix(subj, design)}_design-{design}_bonus_{stamp}{tag}.txt"
+        bonus_file = cfg.DATA_DIR / f"{file_prefix(design)}_design-{design}_bonus_{stamp}{tag}.txt"
         bonus_file.write_text(f"{bonus}\n")
         pres.message(txt.GOODBYE.format(bonus=bonus), keys=cfg.KEY_OPERATOR, footer="")
         log.meta("marker_holds", pres.marker_holds)
@@ -664,7 +663,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--design", required=True, help="design number N, reads designs/sub-NNN_localizer_meg.csv")
     ap.add_argument("--participant", default="",
-                    help="the participant database code, e.g. 27985.cb (letters, digits, dots)")
+                    help="ignored since 2026-11-15: the MEG keeps no participant code")
     ap.add_argument("--start-block", type=int, default=1)
     ap.add_argument("--plan-only", action="store_true")
     ap.add_argument("--dry-run", action="store_true")

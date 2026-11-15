@@ -4,10 +4,11 @@ One_to_rule_em_all.py). Lives at the root of the lab repository (copied there by
 from lab_launcher/), started by run_session.sh through PsychoPy's python.
 
 One part per start: the dialog asks for the session (MRI or MEG), the part (localizer or main
-task), the participant database code, the subject number N, age, gender, handedness, the starting
+task), the participant database code, the subject number N, age, gender, handedness (the MEG dialog
+asks only for N: no code, age, gender or handedness, 2026-11-15), the starting
 block, notes and (MEG) whether to run the photodiode check, then runs that part with the matching
 command. Every start appends one row to
-data/participant_details/n-<NN>_sub-<code>_details.tsv (never overwritten, ignored by git); the task data
+data/participant_details/n-<NN>_sub-<code>_details.tsv (MEG: n-<NN>_details.tsv) (never overwritten, ignored by git); the task data
 files themselves are unchanged.
 
   PY start_session.py [mri|meg]                 # the dialog, session preselected
@@ -50,13 +51,16 @@ def build_command(d, dry_run=False):
     folder, script, _ = part_paths(d["session"], d["part"], d["subject_n"])
     meg = d["session"] == "MEG"
     if d["part"] == "localizer":
-        args = ["--design", str(d["subject_n"]), "--participant", d["code"],
-                "--start-block", str(d["start_block"])]
+        args = ["--design", str(d["subject_n"]), "--start-block", str(d["start_block"])]
+        if not meg:                    # MEG keeps no participant code (2026-11-15)
+            args += ["--participant", d["code"]]
         if meg:
             args += ["--marker-backend", "parallel", "--button-box"]
     else:
         args = ["--steps", "3", "--session", "meg" if meg else "mri",
-                "--schedule", str(d["subject_n"]), "--participant", d["code"],
+                "--schedule", str(d["subject_n"]),
+                # MEG: no code, and --no-dialog so the task's own name dialog stays shut
+                *(["--no-dialog"] if meg else ["--participant", d["code"]]),
                 "--modality", "meg" if meg else "fmri", "--start-run", str(d["start_block"])]
         if meg:
             args += ["--marker-backend", "parallel", "--button-box"]
@@ -79,19 +83,25 @@ def check_details(raw):
         problems.append("session must be MRI or MEG")
     if d["part"] not in PARTS:
         problems.append("part must be localizer or main task")
-    if not CODE.fullmatch(d["code"]):
+    meg = d["session"] == "MEG"
+    if meg:
+        # MEG: no code, age, gender or handedness is asked for or saved (2026-11-15)
+        d.update(code="", age="", gender="", handedness="")
+    elif not CODE.fullmatch(d["code"]):
         problems.append("participant code: only letters, digits and dots, e.g. 27985.cb")
     for key, label, lo, hi in (("subject_n", "subject number N", 1, 999),
                                ("age", "age", 18, 99), ("start_block", "starting block", 1, 6)):
+        if meg and key == "age":
+            continue
         try:
             d[key] = int(d[key])
             if not lo <= d[key] <= hi:
                 raise ValueError
         except ValueError:
             problems.append(f"{label} must be a whole number from {lo} to {hi}")
-    if not d["gender"]:
+    if not meg and not d["gender"]:
         problems.append("gender is empty")
-    if d["handedness"] not in HANDEDNESS:
+    if not meg and d["handedness"] not in HANDEDNESS:
         problems.append("handedness must be right, left or both")
     if not problems:
         _, _, design = part_paths(d["session"], d["part"], d["subject_n"])
@@ -106,7 +116,9 @@ def check_details(raw):
 def write_details(d, command, dry_run, exit_code="started"):
     """Append one row to the subject's details file (header on first use); returns its path."""
     DETAILS_DIR.mkdir(parents=True, exist_ok=True)
-    path = DETAILS_DIR / f"n-{int(d['subject_n']):02d}_sub-{d['code']}_details.tsv"   # n- first since 2026-11-09
+    # n- first since 2026-11-09; MEG without the code (2026-11-15)
+    code = f"_sub-{d['code']}" if d["code"] else ""
+    path = DETAILS_DIR / f"n-{int(d['subject_n']):02d}{code}_details.tsv"
     row = {**d, "started": datetime.datetime.now().isoformat(timespec="seconds"),
            "dry_run": int(dry_run), "command": " ".join(command[1:]), "exit_code": exit_code}
     new = not path.exists()
@@ -125,16 +137,22 @@ def ask(initial):
     while True:
         dlg = gui.Dlg(title="ValMap lab session")
         dlg.addText("One part per start: run the script again for the next part.")
-        dlg.addField("Session", choices=list(SESSIONS) if values["session"] != "MEG"
-                     else ["MEG", "MRI"])
+        # the MEG version has no participant code, age, gender or handedness field (2026-11-15:
+        # the MEG keeps none of them)
+        meg = values["session"] == "MEG"
+        keys = ["session", "part"] + ([] if meg else ["code"]) + ["subject_n"] + (
+            [] if meg else ["age", "gender", "handedness"]) + ["start_block", "notes", "photodiode"]
+        dlg.addField("Session", choices=["MEG", "MRI"] if meg else list(SESSIONS))
         dlg.addField("Part", choices=list(PARTS) if values["part"] != "main task"
                      else ["main task", "localizer"])
-        dlg.addField("Participant code (database, e.g. 27985.cb)", values["code"])
+        if not meg:
+            dlg.addField("Participant code (database, e.g. 27985.cb)", values["code"])
         dlg.addField("Subject number N (same as online)", values["subject_n"])
-        dlg.addField("Age", values["age"])
-        dlg.addField("Gender (m / f / specify freely)", values["gender"])
-        dlg.addField("Handedness", choices=[values["handedness"]]
-                     + [h for h in HANDEDNESS if h != values["handedness"]])
+        if not meg:
+            dlg.addField("Age", values["age"])
+            dlg.addField("Gender (m / f / specify freely)", values["gender"])
+            hand = values["handedness"] if values["handedness"] in HANDEDNESS else HANDEDNESS[0]
+            dlg.addField("Handedness", choices=[hand] + [h for h in HANDEDNESS if h != hand])
         dlg.addField("Starting block (default 1; after a crash the block to restart)",
                      values["start_block"])
         dlg.addField("Notes", values["notes"])
@@ -146,8 +164,11 @@ def ask(initial):
         # (2026-11-09: with 2026.2.4 every entry failed the checks); both keep the field order
         if isinstance(data, dict):
             data = list(data.values())
-        values = dict(zip(("session", "part", "code", "subject_n", "age", "gender", "handedness",
-                           "start_block", "notes", "photodiode"), (str(x) for x in data)))
+        values = {**values, **dict(zip(keys, (str(x) for x in data)))}
+        if meg:
+            values.update(code="", age="", gender="", handedness="")
+        if meg and values["session"] == "MRI":
+            continue                   # switched to MRI: show the MRI version, with the code field
         values["photodiode"] = values.get("photodiode", "").lower() in ("true", "1", "yes")
         d, problems = check_details(values)
         if not problems:
@@ -193,7 +214,8 @@ def main():
 
     folder, command = build_command(d, dry_run=a.dry_run)
     path = write_details(d, command, a.dry_run)
-    print(f"{d['session']} {d['part']}, subject {d['subject_n']}, code {d['code']}, from block "
+    print(f"{d['session']} {d['part']}, subject {d['subject_n']}, "
+          f"{'code ' + d['code'] + ', ' if d['code'] else ''}from block "
           f"{d['start_block']}" + (", PHOTODIODE CHECK ON" if "--photodiode" in command else "")
           + f"\n  details: {path.relative_to(ROOT)}\n  running in {folder.name}: "
           + " ".join(command[1:]))

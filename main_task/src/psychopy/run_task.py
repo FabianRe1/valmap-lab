@@ -1734,6 +1734,10 @@ def main():
     # a lab session (MEG, MRI) opens with a short refresher and a button check, not the full intro
     lab_session = cfg.SESSION_SET in cfg.LAB_SESSIONS
     session["timing_profile"] = profile
+    # MEG (2026-11-15): no participant code in the file or its name, only the subject number N
+    # (the sheet that links N to the person stays with the experimenter)
+    if session["modality"] == "meg":
+        session["participant"] = f"n-{int(session['schedule']):02d}"
 
     # --- validate everything before the participant sits down ---
     try:

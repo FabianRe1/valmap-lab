@@ -1,7 +1,7 @@
 # ValMap lab sessions (MEG, MRI)
 
 Private. Built by `make_lab_repo.py` in the main task project; do not edit here, rebuild there.
-Content as of 2026-11-11: main task commit 4071f57. Runs with PsychoPy 2026.2.4 (since 2026-11-09; tested before with 2023.2.3).
+Content as of 2026-11-15: main task commit 8c37ec6. Runs with PsychoPy 2026.2.4 (since 2026-11-09; tested before with 2023.2.3).
 
 ## Before every session
     git pull
@@ -14,9 +14,10 @@ Content as of 2026-11-11: main task commit 4071f57. Runs with PsychoPy 2026.2.4 
 ## Starting a part (the usual way)
     bash run_session.sh mri        (or: bash run_session.sh meg)
 The dialog asks for the session, the part (localizer or main task), the participant code, the
-subject number N, age, gender, handedness, the starting block and notes, then runs that part with
+subject number N, age, gender, handedness, the starting block and notes (MEG: only N, the starting
+block and notes; no code, age, gender or handedness), then runs that part with
 the command below. One part per start: run it again for the main task after the localizer. Every
-start adds a row to `data/participant_details/n-NN_sub-CODE_details.tsv`. It uses the CBS wrapper
+start adds a row to `data/participant_details/n-NN_sub-CODE_details.tsv` (MEG: `n-NN_details.tsv` with N, block, notes and the command only). It uses the CBS wrapper
 `PSYCHOPY --version 2026.2.4`; elsewhere set PY first (`PY=... bash run_session.sh mri`).
 On a Linux PC where that wrapper is missing (or lacks pyserial and pyparallel for the MEG):
 `bash setup_env_linux.sh` once builds an environment in `../valmap_env`, next to this repo folder
@@ -56,8 +57,8 @@ Add instructions, breaks between blocks and set-up.
    (after a crash: add `--start-run R`; a check without a window: add `--plan-only`)
 
 ## MEG session (the lab hardware is set in `meg_lab/settings.py`; first `PY test_meg_io.py` in `Localizer_MEG`)
-1. `Localizer_MEG`: `PY run_localizer.py --design N --participant CODE --marker-backend parallel --button-box`
-2. `main_task`: `PY src/psychopy/run_task.py --steps 3 --session meg --schedule N --participant CODE --modality meg --marker-backend parallel --button-box`
+1. `Localizer_MEG`: `PY run_localizer.py --design N --marker-backend parallel --button-box` (the MEG keeps no participant code: files and names carry only `n-NN`)
+2. `main_task`: `PY src/psychopy/run_task.py --steps 3 --session meg --schedule N --no-dialog --modality meg --marker-backend parallel --button-box`
 Trigger codes of both MEG tasks: `meg_lab/MEG_TRIGGER_CODES.txt`.
 
 ## Data
