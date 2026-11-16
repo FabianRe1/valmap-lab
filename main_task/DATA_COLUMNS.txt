@@ -215,8 +215,9 @@ fixation_start    the big cross that opens every trial; stimulus = scheduled=<se
 clip1, clip2, clip3   a picture on screen; stimulus = its clip id
 fixation_gap      the small cross between screens; stimulus = scheduled=<seconds>
 outcome           the treasure screen; stimulus = treasure+points, e.g. gold+100
-outcome_amount    V and CV only (since 2026-11-16): the moment the points join the treasure,
-                  halfway through the outcome (the treasure shows alone first); stimulus = points
+outcome_amount    V and CV only (since 2026-11-16): the moment the points join the treasure; there
+                  the treasure shows alone for 2 s, then with its points for 1 s (outcome = the
+                  whole 3 s); stimulus = points
 rest_readout      the rest (replay window): fixation only, 5 s online
 probe             the question screen; stimulus = the three options; its duration is the
                   time it stayed up (answer time plus a short highlight, or the full 8 s)

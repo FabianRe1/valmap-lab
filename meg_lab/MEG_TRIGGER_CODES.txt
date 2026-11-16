@@ -105,9 +105,9 @@ Within a trial
   13      a practice shape (practice walkthrough only)
   20      fixation gap between clips (jittered ISI)
   10..12  outcome screen, coded by its treasure: money 10, gold 11, diamonds 12
-  14      the amount ("100") joining the treasure, halfway through the outcome
+  14      the amount ("100") joining the treasure, 2 s after the outcome code
           (value change and value control only, since 2026-11-16: there the treasure
-          shows alone for 0.5 s, then with its amount for 0.5 s)
+          shows alone for 2 s, then with its amount for 1 s, 3 s in all)
   30      rest window (the fixation-only readout period before a probe)
 
 Probe (question) onset, coded by its type

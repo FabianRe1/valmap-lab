@@ -211,7 +211,8 @@ def load_intro_itis():
 def trial_duration(trial, is_practice=False):
     """Planned duration at full probe cap, for the timing report."""
     stim = (len(trial["shown_videos"]) * cfg.T_VIDEO
-            + (cfg.T_OUTCOME if trial["terminal_amount"] is not None else 0.0))
+            + (cfg.T_OUTCOME if trial["terminal_amount"] is not None else 0.0)
+            + (cfg.AMOUNT_DELAY if trial["kind"] in cfg.AMOUNT_DELAY_KINDS else 0.0))
     dur = stim + sum(trial["gaps"]) + trial.get("start_gap", 0.0)
     if trial["break_20s"]:
         dur += cfg.T_REST_PRACTICE if is_practice else cfg.T_REST

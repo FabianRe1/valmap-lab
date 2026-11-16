@@ -470,7 +470,7 @@ class Presenter:
     def show_outcome(self, reward_name, amount, marker_code, marker_label="", amount_delay=0.0):
         """Full-walk outcome: the journey's reward image with the amount above it (2026-11-04).
         With `amount_delay` (V and CV, 2026-11-16) the treasure shows alone for that long, then the
-        amount joins it (its own marker, outcome_amount) for the rest of T_OUTCOME; the treasure's
+        amount joins it (its own marker, outcome_amount) for T_OUTCOME; the treasure's
         video runs on uninterrupted. Returns (onset, duration, amount_onset, amount_duration)."""
         reward = self.rewards[reward_name]
         reward.pos = (0, 0)
@@ -487,7 +487,7 @@ class Presenter:
             onset, dur = self.present(cfg.T_OUTCOME, draw, marker_code, marker_label)
             return onset, dur, onset, dur
         onset, _ = self.present(amount_delay, picture, marker_code, marker_label)
-        a_onset, a_dur = self.present(cfg.T_OUTCOME - amount_delay, draw,
+        a_onset, a_dur = self.present(cfg.T_OUTCOME, draw,
                                       cfg.MARKER_CODES["outcome_amount"], "outcome_amount")
         return onset, a_onset + a_dur - onset, a_onset, a_dur
 
@@ -1149,8 +1149,7 @@ def run_trial(pres, trial, run_number, phase, schedule_number, is_practice):
             log_screen(gap_onset, gap_dur, "fixation_gap", stimulus=f"scheduled={gaps[i]:.4f}")
 
     if trial["terminal_amount"] is not None:
-        delay = (cfg.T_OUTCOME * cfg.AMOUNT_DELAY_FRACTION
-                 if trial["kind"] in cfg.AMOUNT_DELAY_KINDS else 0.0)
+        delay = cfg.AMOUNT_DELAY if trial["kind"] in cfg.AMOUNT_DELAY_KINDS else 0.0
         onset, dur, a_onset, a_dur = pres.show_outcome(
             trial["terminal_image"], trial["terminal_amount"],
             triggers.outcome_code(trial["terminal_image"]), "outcome", amount_delay=delay)
@@ -1849,7 +1848,7 @@ def main():
         "timing_profile": session["timing_profile"],
         "main_task_feedback": cfg.MAIN_TASK_FEEDBACK,
         "timings": {
-            "T_VIDEO": cfg.T_VIDEO, "T_OUTCOME": cfg.T_OUTCOME,
+            "T_VIDEO": cfg.T_VIDEO, "T_OUTCOME": cfg.T_OUTCOME, "AMOUNT_DELAY": cfg.AMOUNT_DELAY,
             "T_REST": cfg.T_REST,
             "T_PROBE": cfg.T_PROBE, "GAP_MEAN": cfg.GAP_MEAN,
             "GAP_RANGE": list(cfg.GAP_RANGE), "CLIP_GAP_EXTRA": cfg.CLIP_GAP_EXTRA,

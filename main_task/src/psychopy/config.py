@@ -114,10 +114,10 @@ TASK_NAME = "gridvalstruct"
 
 T_VIDEO = 0.75          # each picture; apply_stimulus_mode() sets it from the modality (videos 1.0 s)
 T_OUTCOME = 1.0         # reward image + amount, closing EVERY trial (a change trial included)
-# value change and value control (2026-11-16): the treasure comes first on its own, the amount
-# joins it after this share of T_OUTCOME (a brief moment of anticipation); total still T_OUTCOME
+# value change and value control (2026-11-16): the treasure first on its own for AMOUNT_DELAY
+# (anticipation), then the amount joins it for T_OUTCOME: 3 s in all on these trials
 AMOUNT_DELAY_KINDS = ("V", "CV")
-AMOUNT_DELAY_FRACTION = 0.5
+AMOUNT_DELAY = 2.0
 # Every trial is one sequential walk: its shown clips, then the outcome (decided 2026-09-23). A
 # change is recognisable only from what the clips and the outcome say, never from a separate
 # screen or label, and the same partial formats also occur without any change.
