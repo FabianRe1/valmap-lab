@@ -11,6 +11,7 @@ compares the two streams in order:
   clip1..clip4             the picture's class (1..12, as in the localizer; a practice shape 13)
   fixation_gap             20
   outcome                  the treasure's class (money 10, gold 11, diamonds 12)
+  outcome_amount           14 (V and CV: the amount joins the treasure 2 s later; 2026-11-16)
   rest_readout             30
   probe                    the question type (PROBE_CODES); a gate question 41 or 43
   response                 50 / 51 / 52 for the left / middle / right option
@@ -56,6 +57,8 @@ def expected(rows):
             out.append((cfg.MARKER_CODES["fixation"], ev))
         elif ev == "outcome":
             out.append((triggers.outcome_code(r["stimulus"].split("+")[0]), f"{ev} {r['stimulus']}"))
+        elif ev == "outcome_amount":
+            out.append((cfg.MARKER_CODES["outcome_amount"], ev))
         elif ev == "rest_readout":
             out.append((cfg.MARKER_CODES["rest"], ev))
         elif ev == "probe" and tt == "gate":
