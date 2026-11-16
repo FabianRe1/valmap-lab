@@ -467,8 +467,11 @@ class Presenter:
         self.amount_text.pos = pos
         self.amount_text.draw()
 
-    def show_outcome(self, reward_name, amount, marker_code, marker_label=""):
-        """Full-walk outcome: the journey's reward image with the amount above it (2026-11-04)."""
+    def show_outcome(self, reward_name, amount, marker_code, marker_label="", amount_delay=0.0):
+        """Full-walk outcome: the journey's reward image with the amount above it (2026-11-04).
+        With `amount_delay` (V and CV, 2026-11-16) the treasure shows alone for that long, then the
+        amount joins it (its own marker, outcome_amount) for the rest of T_OUTCOME; the treasure's
+        video runs on uninterrupted. Returns (onset, duration, amount_onset, amount_duration)."""
         reward = self.rewards[reward_name]
         reward.pos = (0, 0)
         reward.size = (cfg.OUTCOME_IMAGE_HEIGHT * cfg.REWARD_ASPECT, cfg.OUTCOME_IMAGE_HEIGHT)
@@ -480,7 +483,13 @@ class Presenter:
             picture()
             self._draw_amount(amount, (0, cfg.OUTCOME_TEXT_Y))
 
-        return self.present(cfg.T_OUTCOME, draw, marker_code, marker_label)
+        if amount_delay <= 0:
+            onset, dur = self.present(cfg.T_OUTCOME, draw, marker_code, marker_label)
+            return onset, dur, onset, dur
+        onset, _ = self.present(amount_delay, picture, marker_code, marker_label)
+        a_onset, a_dur = self.present(cfg.T_OUTCOME - amount_delay, draw,
+                                      cfg.MARKER_CODES["outcome_amount"], "outcome_amount")
+        return onset, a_onset + a_dur - onset, a_onset, a_dur
 
     def show_route_map(self, caption, rows, still_height, row_y0, row_dy, label_dy=0.0,
                        min_wait=0.0, presses=1):
@@ -1140,12 +1149,17 @@ def run_trial(pres, trial, run_number, phase, schedule_number, is_practice):
             log_screen(gap_onset, gap_dur, "fixation_gap", stimulus=f"scheduled={gaps[i]:.4f}")
 
     if trial["terminal_amount"] is not None:
-        onset, dur = pres.show_outcome(trial["terminal_image"], trial["terminal_amount"],
-                                       triggers.outcome_code(trial["terminal_image"]), "outcome")
+        delay = (cfg.T_OUTCOME * cfg.AMOUNT_DELAY_FRACTION
+                 if trial["kind"] in cfg.AMOUNT_DELAY_KINDS else 0.0)
+        onset, dur, a_onset, a_dur = pres.show_outcome(
+            trial["terminal_image"], trial["terminal_amount"],
+            triggers.outcome_code(trial["terminal_image"]), "outcome", amount_delay=delay)
         rec["onset_outcome"] = f"{onset - pres.t0:.4f}"
         rec["dur_outcome"] = f"{dur:.4f}"
         log_screen(onset, dur, "outcome",
                    stimulus=f"{trial['terminal_image']}+{trial['terminal_amount']}")
+        if delay:     # V and CV: the moment the amount joins the treasure (2026-11-16)
+            log_screen(a_onset, a_dur, "outcome_amount", stimulus=str(trial["terminal_amount"]))
         if len(gaps) > len(trial["shown_videos"]):           # the Prolific set only
             gap_onset, gap_dur = pres.show_fixation(gaps[len(trial["shown_videos"])],
                                                     cfg.MARKER_CODES["fixation"], "fixation")

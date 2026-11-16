@@ -64,6 +64,7 @@ EVENT_NAMES = (
     "block_start",              # onset 0 of a block; stimulus = wall-clock time
     "clip1", "clip2", "clip3", "clip4",
     "outcome",                  # reward image + amount on full-walk trials
+    "outcome_amount",           # V and CV: the amount joining the treasure halfway (2026-11-16)
     "fixation_start",           # the fixation that opens every trial; stimulus = the scheduled draw
     "fixation_gap",             # every jittered gap inside a trial; stimulus = the scheduled draw
     "block_lead_in",            # fixation between the block trigger and the block's first trial

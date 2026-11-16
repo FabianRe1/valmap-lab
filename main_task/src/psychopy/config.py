@@ -114,6 +114,10 @@ TASK_NAME = "gridvalstruct"
 
 T_VIDEO = 0.75          # each picture; apply_stimulus_mode() sets it from the modality (videos 1.0 s)
 T_OUTCOME = 1.0         # reward image + amount, closing EVERY trial (a change trial included)
+# value change and value control (2026-11-16): the treasure comes first on its own, the amount
+# joins it after this share of T_OUTCOME (a brief moment of anticipation); total still T_OUTCOME
+AMOUNT_DELAY_KINDS = ("V", "CV")
+AMOUNT_DELAY_FRACTION = 0.5
 # Every trial is one sequential walk: its shown clips, then the outcome (decided 2026-09-23). A
 # change is recognisable only from what the clips and the outcome say, never from a separate
 # screen or label, and the same partial formats also occur without any change.
@@ -343,6 +347,7 @@ MARKER_MAX_CODE = lab.MARKER_MAX_CODE
 MARKER_CODES = {
     "fixation": SHARED_CODES["fixation"],
     "practice_shape": 13,
+    "outcome_amount": 14,       # the amount joining the treasure on V and CV (2026-11-16)
     "rest": 30,
     "response_1": 50,
     "response_2": 51,

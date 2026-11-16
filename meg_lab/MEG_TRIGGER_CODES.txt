@@ -1,6 +1,6 @@
 MEG TRIGGER CODES: ValMap localizer and main task
 =================================================
-As of 2026-11-10. Sources: meg_lab/codes.py (shared codes), Localizer_MEG/config.py,
+As of 2026-11-16. Sources: meg_lab/codes.py (shared codes), Localizer_MEG/config.py,
 files (5)/src/psychopy/config.py and the places in run_localizer.py / run_task.py that send them.
 
 Hardware
@@ -105,6 +105,9 @@ Within a trial
   13      a practice shape (practice walkthrough only)
   20      fixation gap between clips (jittered ISI)
   10..12  outcome screen, coded by its treasure: money 10, gold 11, diamonds 12
+  14      the amount ("100") joining the treasure, halfway through the outcome
+          (value change and value control only, since 2026-11-16: there the treasure
+          shows alone for 0.5 s, then with its amount for 0.5 s)
   30      rest window (the fixation-only readout period before a probe)
 
 Probe (question) onset, coded by its type
@@ -128,7 +131,7 @@ Runs
 Order within a trial:
   19/21..29 trial-opening fixation ->
   per clip: 1..9 clip -> 20 gap (no gap after the last event) ->
-  10/11/12 outcome (if the trial has one) ->
+  10/11/12 outcome (if the trial has one; V and CV: 14 when the amount appears) ->
   [30 rest, if the trial has a rest] ->
   [40..43 probe -> 50/51/52 response, or 62 timeout -> 60/61 feedback]
 
@@ -144,6 +147,7 @@ QUICK LOOKUP: all codes in use
 ------------------------------
   1-12     picture/video/treasure class (both)
   13       practice shape (main)
+  14       amount joins the treasure on V and CV (main)
   19       trial start: familiarization (main)
   20       fixation (both)
   21-29    trial start by type (main)
