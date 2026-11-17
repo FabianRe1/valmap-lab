@@ -186,6 +186,7 @@ STRINGS = {
         # the scanner (2026-10-26): any of the three buttons advances a screen
         "press_button": "Press any button to continue",
         # MEG main task, first screen (2026-11-17): the participant starts the resting fixation
+        "scan_pause_main": "We now take short correction measurements.\n\nPlease lie still and keep your head still. We will continue shortly.",
         "resting_intro": "We start with a short rest.\n\nLook at the cross in the middle and keep your eyes open.\n\nPress any button when you are ready.",
         # the lab sessions (MEG, MRI; 2026-10-26): a short refresher and a button check
         "lab_refresher_1": "A SHORT REMINDER\n\nYou already know the task from the online session. In brief:\n\n1. Three journeys, each an alien, a spaceship and a planet, ending at that planet's treasure.\n2. One journey is worth 100, the other two 50, and this changes during the task.\n3. Connections can change: two journeys swap their ends. You only ever see one half of each swap.",
@@ -358,6 +359,7 @@ STRINGS = {
 
         "press_space": "Weiter mit der LEERTASTE",
         "press_button": "Weiter mit einer der Tasten",
+        "scan_pause_main": "Wir machen jetzt kurze Korrekturmessungen.\n\nBitte bleib ruhig liegen und halte den Kopf still. Es geht gleich weiter.",
         "resting_intro": "Wir beginnen mit einer kurzen Ruhephase.\n\nSchau dabei auf das Kreuz in der Mitte und lass die Augen offen.\n\nDrücke eine beliebige Taste, wenn du bereit bist.",
         "lab_refresher_1": "KURZE WIEDERHOLUNG\n\nDu kennst die Aufgabe schon aus der Online-Sitzung. Zur Erinnerung:\n\n1. Drei Reisen, jede aus einem Alien, einem Raumschiff und einem Planeten, die beim Schatz dieses Planeten endet.\n2. Eine Reise ist 100 wert, die anderen beiden 50, und das ändert sich im Lauf der Aufgabe.\n3. Verbindungen können sich ändern: Zwei Reisen tauschen ihre Enden. Du siehst immer nur eine Hälfte jedes Tauschs.",
         "lab_refresher_1b": "4. Kurze Durchgänge zeigen nur einen Schatz mit seinen Punkten oder nur zwei Bilder. Sie können etwas Neues zeigen oder nicht.\n5. Schau in den Pausen auf das Kreuz und denk durch, was jetzt 100 wert ist und was zusammengehört.\n6. Die Fragen beziehen sich immer auf den AKTUELLEN Stand.",

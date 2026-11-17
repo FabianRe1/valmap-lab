@@ -351,6 +351,11 @@ MARKER_MAX_CODE = lab.MARKER_MAX_CODE
 # separate scan with the projector's fixation switch.
 MEG_RESTING_FIXATION = True
 
+# MRI main task (2026-11-17): right after this run, before its break screen and overview, the field
+# maps are measured. A screen says so and only the experimenter's space ends it, so the
+# scanner's pulses during the field maps cannot start the next run.
+MRI_SCAN_PAUSE_AFTER_RUN = 3
+
 MARKER_CODES = {
     "fixation": SHARED_CODES["fixation"],
     "practice_shape": 13,

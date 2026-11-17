@@ -218,6 +218,8 @@ outcome           the treasure screen; stimulus = treasure+points, e.g. gold+100
 outcome_amount    V and CV only (since 2026-11-16): the moment the points join the treasure; there
                   the treasure shows alone for 2 s, then with its points for 1 s (outcome = the
                   whole 3 s); stimulus = points
+scan_pause        MRI main task only (since 2026-11-17): right after run 3 (before the break
+                  screen), the screen announcing the field maps; only the experimenter's space ends it; block 0, trial_type scans
 resting_start     MEG main task only (since 2026-11-17): the fixation cross of the resting
                   recording at the very start (not after a restart); its duration lasts until the
                   experimenter presses space; block 0, trial_type resting

@@ -1266,6 +1266,24 @@ def parse_skip(value, no_practice=False):
     return skip
 
 
+def run_scan_pause(pres):
+    """MRI main task, after run MRI_SCAN_PAUSE_AFTER_RUN (2026-11-17): the field maps. A screen
+    tells the participant, and only the experimenter's space ends it; the scanner's pulses during
+    the field maps are swallowed (the next screen clears the keys first), so they cannot start
+    the next run. Logged in its own block ("scans")."""
+    pres.logger.open_block("scans", 0)
+    pres.t0 = pres.now()
+    pres.logger.write_event(0.0, 0.0, "block_start", stimulus=datalog_mod.wallclock(),
+                            trial_type="scans")
+    onset = pres.now()
+    pressed = pres.show_message(strings.get(pres.lang, "scan_pause_main"), keys=cfg.KEY_OPERATOR,
+                                footer=False)
+    pres.logger.write_event(onset - pres.t0, pres.now() - onset, "scan_pause", trial_type="scans",
+                            stimulus="field_maps", response=pressed)
+    pres.logger.write_event(pres.now() - pres.t0, 0.0, "block_end", trial_type="scans")
+    pres.logger.close_run()
+
+
 def run_resting_fixation(pres):
     """MEG main task (2026-11-17): the resting recording before anything else. A screen announces
     the rest and the participant starts it with any button; then a fixation cross (code 90) stays
@@ -1661,6 +1679,9 @@ def run_main(pres, runs, session, start_run=1):
         pres.logger.close_run()
 
         if run["run"] < n_runs:
+            # the field maps right after the run, before its break screen (2026-11-17)
+            if session["modality"] == "fmri" and run["run"] == cfg.MRI_SCAN_PAUSE_AFTER_RUN:
+                run_scan_pause(pres)
             b = pres.score["by_run"].get(run["run"], {"correct": 0, "n": 0})
             pres.show_message(strings.get(pres.lang, "break_score", n_correct=b["correct"],
                                           n_questions=b["n"]) + "\n\n"

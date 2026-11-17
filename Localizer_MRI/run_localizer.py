@@ -486,6 +486,12 @@ def run(args):
             _, _, on = pres.message(text)
             log.write(block=b, event="block_feedback", time_abs=on,
                       note=f"bonus_block={bonus_percent(block_outcomes)}")
+            if b == cfg.SCAN_PAUSE_AFTER_BLOCK:
+                # the anatomical scan and the field maps (2026-11-17): only space continues, so
+                # their scanner pulses cannot start the next block
+                _, t_end, on = pres.message(txt.SCAN_PAUSE, keys=cfg.KEY_OPERATOR, footer="")
+                log.write(block=b, event="scan_pause", time_abs=on, duration=t_end - on,
+                          note="anatomical_and_field_maps")
 
         on, dur = pres.present(cfg.FINAL_FIXATION, pres.fixation.draw)
         bonus = bonus_percent(outcomes.values())

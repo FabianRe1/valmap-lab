@@ -75,6 +75,7 @@ EVENT_NAMES = (
     "no_response",              # instantaneous: probe window elapsed with no press
     "feedback",                 # after a probe response (main task only while piloting)
     "practice_note",            # practice: the self-paced screen explaining a change
+    "scan_pause",               # MRI: the field-map screen after run 3, ended by the experimenter's space (2026-11-17)
     "resting_intro",            # MEG: the screen announcing the rest; the participant's button starts it (2026-11-17)
     "resting_start",            # MEG: the resting fixation appears (code 90); duration = until space (2026-11-17)
     "resting_end",              # MEG: the experimenter's space ends the resting fixation (code 91)

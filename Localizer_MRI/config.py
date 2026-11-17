@@ -45,6 +45,9 @@ KEY_LEFT = ("b", "j")            # left picture
 KEY_RIGHT = ("z", "y", "k")      # right picture
 KEY_NEITHER = ("r", "l")         # neither picture
 KEY_CONTINUE = ("b", "z", "y", "r", "g", "space")   # participant-paced screens (any button, as RepChanges)
+# after this block the anatomical scan and the field maps (2026-11-17): a screen that only the
+# experimenter's space ends, so the scanner's pulses during those scans cannot start anything
+SCAN_PAUSE_AFTER_BLOCK = 3
 KEY_OPERATOR = ("space",)   # operator screens before each block (keyboard only)
 TRIGGER_KEYS = ("t", "T")   # the scanner's trigger (either case, as the old setup); the first one of a block is its t0
 KEY_QUIT = ("escape",)

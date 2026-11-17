@@ -41,6 +41,13 @@ RESTARTED = ("Wir haben das Experiment neu gestartet.\n\n"
 OPERATOR = "Block {block} von {n_blocks}\n\nWarten auf die Versuchsleitung ..."
 WAIT_SCANNER = "Warten auf den Scanner ..."
 
+# after block 3 (2026-11-17): the anatomical scan and the field maps; only the experimenter's
+# space continues
+SCAN_PAUSE = ("Wir machen jetzt eine anatomische Messung und Korrekturmessungen.\n\n"
+              "Das dauert einige Minuten. Bitte bleib ruhig liegen und halte den Kopf still. "
+              "Du kannst dabei die Augen schließen.\n\n"
+              "Wir melden uns, wenn es weitergeht.")
+
 TIMEOUT = "Zu langsam. Versuche, etwas schneller zu antworten."
 
 BLOCK_DONE = ("Geschafft, ein Block ist vorbei!\n\n"
