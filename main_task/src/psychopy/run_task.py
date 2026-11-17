@@ -1266,6 +1266,38 @@ def parse_skip(value, no_practice=False):
     return skip
 
 
+def run_resting_fixation(pres):
+    """MEG main task (2026-11-17): the resting recording before anything else. A fixation cross
+    appears right after the start dialog (code 90) and stays until the experimenter presses
+    space (code 91 on the next flip); the MEG is already recording. Logged in its own block
+    ("resting"): resting_start (onset, duration = the whole rest) and resting_end."""
+    pres.logger.open_block("resting", 0)
+    pres.t0 = pres.now()
+    pres.logger.write_event(0.0, 0.0, "block_start", stimulus=datalog_mod.wallclock(),
+                            trial_type="resting")
+    pres.clear_responses()
+    onset, _ = pres.present(0.0, pres.fixation.draw, cfg.MARKER_CODES["resting_start"],
+                            "resting_start")
+    if pres.dry_run:
+        pres.present(cfg.T_FEEDBACK, pres.fixation.draw)
+    else:
+        waiting = True
+        while waiting:
+            pres.fixation.draw()
+            pres.flip()
+            for name, _ in pres.poll(list(cfg.KEY_OPERATOR) + list(cfg.KEY_QUIT)):
+                if name in cfg.KEY_QUIT:
+                    raise QuitExperiment
+                if name in cfg.KEY_OPERATOR:
+                    waiting = False
+    end, _ = pres.present(0.0, pres.fixation.draw, cfg.MARKER_CODES["resting_end"], "resting_end")
+    pres.logger.write_event(onset - pres.t0, end - onset, "resting_start", trial_type="resting",
+                            stimulus="fixation", response="space")
+    pres.logger.write_event(end - pres.t0, 0.0, "resting_end", trial_type="resting")
+    pres.logger.write_event(pres.now() - pres.t0, 0.0, "block_end", trial_type="resting")
+    pres.logger.close_run()
+
+
 def run_lab_intro(pres, resume_after=0):
     """The opening of a lab session (MEG, MRI; 2026-10-26): two refresher screens, then the button
     check: the participant presses the left, middle and right answer button in turn (only that
@@ -1842,6 +1874,9 @@ def main():
         "stimulus_mode": stimulus_mode,
         "response_keys": response_keys,          # scanner_buttons (b, r, z = left, middle, right) or keyboard (J, K, L)
         "lab_intro": bool(lab_session),          # refresher + button check instead of the full intro
+        # the MEG resting fixation that opens the session (2026-11-17; not on a restart)
+        "resting_fixation": bool(lab_session and cfg.MEG_RESTING_FIXATION
+                                 and session["modality"] == "meg" and args.start_run == 1),
         "photodiode": bool(cfg.PHOTODIODE and session["modality"] == "meg"),
         # the timing profile is the ONLY thing the modality changes about the session, so it is
         # recorded explicitly: the ISI regime and rest length are not recoverable without it
@@ -1884,6 +1919,8 @@ def main():
                 run_lab_intro(pres, resume_after=prev["run"])
                 run_break_overview(pres, prev["trials"][-1]["raw"], prev["run"])
             else:
+                if cfg.MEG_RESTING_FIXATION and session["modality"] == "meg":
+                    run_resting_fixation(pres)      # the MEG resting recording (2026-11-17)
                 run_lab_intro(pres)
                 run_structure_overview(pres, first_row)
         elif "instructions" not in skip:

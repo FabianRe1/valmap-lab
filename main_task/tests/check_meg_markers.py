@@ -13,6 +13,7 @@ compares the two streams in order:
   outcome                  the treasure's class (money 10, gold 11, diamonds 12)
   outcome_amount           14 (V and CV: the amount joins the treasure 2 s later; 2026-11-16)
   rest_readout             30
+  resting_start / _end     90 / 91 (MEG: the resting fixation that opens the session; 2026-11-17)
   probe                    the question type (PROBE_CODES); a gate question 41 or 43
   response                 50 / 51 / 52 for the left / middle / right option
   no_response              62 (timed questions only)
@@ -59,6 +60,8 @@ def expected(rows):
             out.append((triggers.outcome_code(r["stimulus"].split("+")[0]), f"{ev} {r['stimulus']}"))
         elif ev == "outcome_amount":
             out.append((cfg.MARKER_CODES["outcome_amount"], ev))
+        elif ev in ("resting_start", "resting_end"):
+            out.append((cfg.MARKER_CODES[ev], ev))
         elif ev == "rest_readout":
             out.append((cfg.MARKER_CODES["rest"], ev))
         elif ev == "probe" and tt == "gate":

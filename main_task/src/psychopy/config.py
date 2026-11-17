@@ -344,11 +344,21 @@ MARKER_MAX_CODE = lab.MARKER_MAX_CODE
 #   a fixation gap 20, the rest 30, the question by its type (PROBE_CODES), the answer 50 / 51 / 52
 #   (left / middle / right option), no answer in time 62, feedback 60 / 61, block start 100 + block
 #   (at the trigger, t0), block end 110 + block.
+# MEG main task (2026-11-17): a fixation cross for the resting recording opens the session, shown
+# right after the start dialog and held until the experimenter presses space (KEY_OPERATOR). Only
+# in the MEG session and only when it starts at block 1 (a restart skips it). The MRI rest is a
+# separate scan with the projector's fixation switch.
+MEG_RESTING_FIXATION = True
+
 MARKER_CODES = {
     "fixation": SHARED_CODES["fixation"],
     "practice_shape": 13,
     "outcome_amount": 14,       # the amount joining the treasure on V and CV (2026-11-16)
     "rest": 30,
+    # the MEG resting recording that opens the main task (2026-11-17): the fixation cross
+    # appears (90) and the experimenter's space ends it (91)
+    "resting_start": 90,
+    "resting_end": 91,
     "response_1": 50,
     "response_2": 51,
     "response_3": 52,

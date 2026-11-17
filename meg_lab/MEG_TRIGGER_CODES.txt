@@ -1,6 +1,6 @@
 MEG TRIGGER CODES: ValMap localizer and main task
 =================================================
-As of 2026-11-16. Sources: meg_lab/codes.py (shared codes), Localizer_MEG/config.py,
+As of 2026-11-17. Sources: meg_lab/codes.py (shared codes), Localizer_MEG/config.py,
 files (5)/src/psychopy/config.py and the places in run_localizer.py / run_task.py that send them.
 
 Hardware
@@ -88,6 +88,12 @@ MAIN TASK (files (5), modality MEG)
 -----------------------------------
 6 runs. Block start codes: 101..106. Block end codes: 111..116.
 
+Resting recording (MEG session, start of the main task, since 2026-11-17)
+  90  resting fixation appears (right after the start dialog; the MEG is already recording)
+  91  resting fixation ends (the experimenter presses space)
+  Only when the session starts at block 1; a restart from a later block skips it.
+  Both switch the photodiode. Logged in its own block (block 0, trial_type resting).
+
 Trial start: the fixation that opens every trial carries the trial type
   19  familiarization trial
   21  EST  establish (full walk)
@@ -156,6 +162,7 @@ QUICK LOOKUP: all codes in use
   42-43    main: structure question unobserved / established
   50-52    response left / middle / right (both)
   60-62    feedback correct / incorrect / timeout (both)
+  90-91    resting fixation start / end (main, MEG session start)
   101-106  block/run start (both)
   111-116  block/run end (both)
 
