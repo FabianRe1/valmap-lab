@@ -1267,14 +1267,19 @@ def parse_skip(value, no_practice=False):
 
 
 def run_resting_fixation(pres):
-    """MEG main task (2026-11-17): the resting recording before anything else. A fixation cross
-    appears right after the start dialog (code 90) and stays until the experimenter presses
-    space (code 91 on the next flip); the MEG is already recording. Logged in its own block
-    ("resting"): resting_start (onset, duration = the whole rest) and resting_end."""
+    """MEG main task (2026-11-17): the resting recording before anything else. A screen announces
+    the rest and the participant starts it with any button; then a fixation cross (code 90) stays
+    until the experimenter presses space (code 91 on the next flip), and the instructions follow.
+    The MEG records during the cross. Logged in its own block ("resting"): resting_intro (the
+    button that ended it), resting_start (onset, duration = the whole rest) and resting_end."""
     pres.logger.open_block("resting", 0)
     pres.t0 = pres.now()
     pres.logger.write_event(0.0, 0.0, "block_start", stimulus=datalog_mod.wallclock(),
                             trial_type="resting")
+    shown = pres.now()
+    pressed = pres.show_message(strings.get(pres.lang, "resting_intro"), footer=False)
+    pres.logger.write_event(shown - pres.t0, pres.now() - shown, "resting_intro",
+                            trial_type="resting", stimulus="resting_intro", response=pressed)
     pres.clear_responses()
     onset, _ = pres.present(0.0, pres.fixation.draw, cfg.MARKER_CODES["resting_start"],
                             "resting_start")
@@ -1778,6 +1783,10 @@ def main():
     OPTION_KEYS = (cfg.KEY_OPTION_1, cfg.KEY_OPTION_2, cfg.KEY_OPTION_3)
     # a lab session (MEG, MRI) opens with a short refresher and a button check, not the full intro
     lab_session = cfg.SESSION_SET in cfg.LAB_SESSIONS
+    # the MEG participant answers on the response box, so self-paced screens say "any button"
+    # as in the scanner, not "space" as online (2026-11-17)
+    if lab_session and session["modality"] == "meg":
+        cfg.CONTINUE_TEXT_KEY = "press_button"
     session["timing_profile"] = profile
     # MEG (2026-11-15): no participant code in the file or its name, only the subject number N
     # (the sheet that links N to the person stays with the experimenter)

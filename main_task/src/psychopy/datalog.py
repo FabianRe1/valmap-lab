@@ -75,6 +75,7 @@ EVENT_NAMES = (
     "no_response",              # instantaneous: probe window elapsed with no press
     "feedback",                 # after a probe response (main task only while piloting)
     "practice_note",            # practice: the self-paced screen explaining a change
+    "resting_intro",            # MEG: the screen announcing the rest; the participant's button starts it (2026-11-17)
     "resting_start",            # MEG: the resting fixation appears (code 90); duration = until space (2026-11-17)
     "resting_end",              # MEG: the experimenter's space ends the resting fixation (code 91)
     "lab_refresher",            # a lab session's refresher screen (2026-10-26); response = key
