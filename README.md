@@ -1,7 +1,7 @@
 # ValMap lab sessions (MEG, MRI)
 
 Private. Built by `make_lab_repo.py` in the main task project; do not edit here, rebuild there.
-Content as of 2026-11-16: main task commit 9269434. Runs with PsychoPy 2026.2.4 (since 2026-11-09; tested before with 2023.2.3).
+Content as of 2026-11-17: main task commit 9a54504. Runs with PsychoPy 2026.2.4 (since 2026-11-09; tested before with 2023.2.3).
 
 ## Before every session
     git pull
@@ -28,6 +28,17 @@ checks; `conda activate valmap` to use it by hand). The packages are listed in `
 (`pip install -r requirements.txt` into any Python 3.10 to 3.12) and `environment.yml`.
 A check without a participant: `bash run_session.sh --no-dialog --session MRI --part localizer
 --code TEST --n 1 --age 30 --gender f --dry-run`.
+
+## The bonus (printed at the end of every start)
+When a part ends, run_session.sh prints the performance bonus of that session so far
+(`bonus.py --last`, from this computer's data of that subject and day). Localizer: correct of 60
+questions; main task: correct of 72; an unanswered question counts as wrong in both. The session
+percent is the mean of the two, and the bonus is that percent x 10 EUR, rounded up to a full euro
+(at most 10 EUR per session, so 20 EUR for MRI and MEG together). It appears once both parts are
+done; after the localizer alone it shows the localizer score. Restarts are combined (the latest
+file per block). Write the euro amount in the subject sheet. By hand:
+`PY bonus.py --session mri --n 1 --code 27985.cb` (MEG: `--session meg --n 1`, no code; add
+`--date 20261111` for another day).
 
 The commands it runs, to type by hand if needed (each from inside the folder named before it):
 
