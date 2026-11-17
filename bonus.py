@@ -17,7 +17,7 @@ dry runs only with --dry-run. MRI files also match the participant code when one
 a restart the latest file wins per block; a `_post_exp_completed` file, where there is one,
 replaces the others.
 
-  PY bonus.py --last                                # the latest start in data/participant_details/
+  PY bonus.py --last --since 2026-11-17T09:00:00    # the start since then (run_session.sh)
   PY bonus.py --session mri --n 1 --code 27985.cb   # today's files
   PY bonus.py --session meg --n 1 --date 20261111   # a given day (--date all: every day)
 """
@@ -151,21 +151,29 @@ def report(session, n, code, date, dry_run):
     return eur
 
 
-def last_start():
-    """(session, n, code, date, dry_run) of the latest start in data/participant_details/."""
+def last_start(since=""):
+    """(session, n, code, date, dry_run) of the part started at or after `since` (ISO time,
+    as start_session.py writes it) in data/participant_details/, or a reason why there is none.
+    Every row since then must name the same subject, else nothing is guessed."""
     rows = []
     for f in (ROOT / "data" / "participant_details").glob("n-*_details.tsv"):
-        rows += read_tsv(f)
+        rows += [r for r in read_tsv(f) if r.get("started", "") >= since]
     if not rows:
-        return None
+        return "no part was started in this run (dialog cancelled?): no bonus shown"
+    who = {(r["session"], r["subject_n"], r.get("code", "")) for r in rows}
+    if len(who) > 1:
+        return f"more than one subject started since {since}: run bonus.py by hand"
     r = max(rows, key=lambda r: r["started"])
+    first = min(rows, key=lambda r: r["started"])
     return (r["session"].lower(), int(r["subject_n"]), r.get("code", ""),
-            r["started"][:10].replace("-", ""), r.get("dry_run") == "1")
+            first["started"][:10].replace("-", ""), r.get("dry_run") == "1")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--last", action="store_true", help="the latest start of start_session.py")
+    ap.add_argument("--since", default="", help="with --last: only a start at or after this "
+                    "time (YYYY-MM-DDTHH:MM:SS); run_session.sh passes its own start time")
     ap.add_argument("--session", choices=("mri", "meg"))
     ap.add_argument("--n", type=int, help="subject number N")
     ap.add_argument("--code", default="", help="MRI: participant code (MEG files have none)")
@@ -174,16 +182,20 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="score the dry-run files instead")
     a = ap.parse_args()
     if a.last:
-        found = last_start()
-        if found is None:
-            print("bonus: no start in data/participant_details/ yet")
+        found = last_start(a.since)
+        if isinstance(found, str):
+            print(f"\nbonus: {found}")
             return 0
         session, n, code, date, dry = found
     elif a.session and a.n:
         session, n, code, date, dry = a.session, a.n, a.code, a.date, a.dry_run
     else:
         ap.error("give --last, or --session and --n")
-    report(session, n, code if session == "mri" else "", date, dry)
+    try:                                   # never more than a message: the session is over anyway
+        report(session, n, code if session == "mri" else "", date, dry)
+    except Exception as err:               # noqa: BLE001
+        print(f"\nbonus: could not be computed ({type(err).__name__}: {err}); "
+              f"run bonus.py --session {session} --n {n} by hand")
     return 0
 
 

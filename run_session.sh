@@ -39,12 +39,14 @@ if [ -z "$PY" ] && ! command -v PSYCHOPY >/dev/null 2>&1; then
   exit 1
 fi
 
+started_at=$(date +%Y-%m-%dT%H:%M:%S)
 run_py start_session.py "$@"
 status=$?
 
-# last step (2026-11-17): the bonus of the part just run, from this computer's data
-# (bonus.py; the session bonus appears once both the localizer and the main task are done)
-run_py bonus.py --last
+# last step (2026-11-17): the bonus of the part just run, from this computer's data. Only reads
+# files, after the part has ended; --since keeps it to the subject started by THIS run (nothing
+# is shown when the dialog was cancelled). The session's exit status stays the part's own.
+run_py bonus.py --last --since "$started_at" || true
 
 echo ''
 echo 'Thanks for running this session.'
