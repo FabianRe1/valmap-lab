@@ -24,6 +24,7 @@ replaces the others.
 import argparse
 import csv
 import datetime
+import fnmatch
 import math
 import re
 import sys
@@ -47,7 +48,9 @@ def read_tsv(path):
 def session_files(folder, pattern, n, session, code, date, dry_run, keep=None):
     """The files of subject n for one part, oldest first (or the one merged file)."""
     files = []
-    for f in sorted(folder.glob(f"n-{n:02d}_*{pattern}")):
+    for f in sorted(folder.glob(f"n-{n:02d}_*")):    # n-NN_task-... (MEG) or n-NN_sub-CODE_...
+        if not fnmatch.fnmatch(f.name, f"*{pattern}"):
+            continue
         m = STAMP.search(f.name)
         if not m or ("_dryrun" in f.stem) != dry_run:
             continue
