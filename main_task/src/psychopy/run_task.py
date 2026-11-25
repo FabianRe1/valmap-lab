@@ -470,14 +470,15 @@ class Presenter:
     def show_outcome(self, reward_name, amount, marker_code, marker_label="", amount_delay=0.0):
         """Full-walk outcome: the journey's reward image with the amount above it (2026-11-04).
         With `amount_delay` (V and CV, 2026-11-16) the treasure shows alone for that long, then the
-        amount joins it (its own marker, outcome_amount) for T_OUTCOME; the treasure's
-        video runs on uninterrupted. Returns (onset, duration, amount_onset, amount_duration)."""
+        amount joins it (its own marker, outcome_amount) for T_OUTCOME. During the wait the
+        treasure's video holds its first frame and starts playing with the amount (2026-11-25).
+        Returns (onset, duration, amount_onset, amount_duration)."""
         reward = self.rewards[reward_name]
         reward.pos = (0, 0)
         reward.size = (cfg.OUTCOME_IMAGE_HEIGHT * cfg.REWARD_ASPECT, cfg.OUTCOME_IMAGE_HEIGHT)
         # in the MRI the treasure's video plays under the amount (2026-10-23)
-        picture = (self._flipbook(self.reward_frames[reward_name], tuple(reward.size))
-                   if reward_name in self.reward_frames else reward.draw)
+        frames = self.reward_frames.get(reward_name)
+        picture = (self._flipbook(frames, tuple(reward.size)) if frames else reward.draw)
 
         def draw():
             picture()
@@ -486,7 +487,8 @@ class Presenter:
         if amount_delay <= 0:
             onset, dur = self.present(cfg.T_OUTCOME, draw, marker_code, marker_label)
             return onset, dur, onset, dur
-        onset, _ = self.present(amount_delay, picture, marker_code, marker_label)
+        still = (self._flipbook(frames[:1], tuple(reward.size)) if frames else reward.draw)
+        onset, _ = self.present(amount_delay, still, marker_code, marker_label)
         a_onset, a_dur = self.present(cfg.T_OUTCOME, draw,
                                       cfg.MARKER_CODES["outcome_amount"], "outcome_amount")
         return onset, a_onset + a_dur - onset, a_onset, a_dur
