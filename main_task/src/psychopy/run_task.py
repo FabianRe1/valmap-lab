@@ -1344,7 +1344,7 @@ def run_lab_intro(pres, resume_after=0):
                                 trial_type="lab_intro", stimulus=key, response=pressed)
     checks = list(zip(("button_check_left" + sfx, "button_check_middle" + sfx,
                        "button_check_right" + sfx), OPTION_KEYS))
-    if pres.modality == "fmri":       # blue, yellow, left index, as RepChanges (2026-11-05)
+    if pres.modality == "fmri":       # left to right: red, blue, yellow (2026-11-26)
         checks = [checks[i] for i in cfg.MRI_BUTTON_CHECK_ORDER]
     for key, keys in checks:
         onset = pres.now()

@@ -197,9 +197,9 @@ STRINGS = {
         "button_check_right": "Good. Now press the RIGHT button.",
         # the scanner (2026-11-04): the buttons by finger and color, worded as in RepChanges, the
         # lab's earlier study on the same scanner (config.MRI_OPTION_KEYS)
-        "lab_refresher_2_mri": "Today the journeys start again as you learned them. Which journey is worth 100 at the start may differ from last time: you will see it on an overview in a moment.\n\nYou answer with three buttons:\nright index finger (blue) = left picture\nright middle finger (yellow) = right picture\nleft index finger = middle picture\nYou have {t_probe} seconds.\n\nFirst, a short check of the buttons.",
-        "button_check_left_mri": "BUTTON CHECK\n\nPlease press the blue button under your right index finger.\n\n(left picture)",
-        "button_check_middle_mri": "Good. Now the button under your left index finger.\n\n(middle picture)",
+        "lab_refresher_2_mri": "Today the journeys start again as you learned them. Which journey is worth 100 at the start may differ from last time: you will see it on an overview in a moment.\n\nYou answer with three buttons:\nleft index finger (red) = left picture\nright index finger (blue) = middle picture\nright middle finger (yellow) = right picture\nYou have {t_probe} seconds.\n\nFirst, a short check of the buttons.",
+        "button_check_left_mri": "BUTTON CHECK\n\nPlease press the red button under your left index finger.\n\n(left picture)",
+        "button_check_middle_mri": "Good. Now the blue button under your right index finger.\n\n(middle picture)",
         "button_check_right_mri": "Good. Now the yellow button under your right middle finger.\n\n(right picture)",
         # the MEG response box (2026-11-11): bytes 4, 3, 2 = left, middle, right, named by position only
         "lab_refresher_2_meg": "Today the journeys start again as you learned them. Which journey is worth 100 at the start may differ from last time: you will see it on an overview in a moment.\n\nYou answer with three buttons:\nleft button = left picture\nmiddle button = middle picture\nright button = right picture\nYou have {t_probe} seconds.\n\nFirst, a short check of the buttons.",
@@ -367,9 +367,9 @@ STRINGS = {
         "button_check_left": "TASTEN-CHECK\n\nLeg deine Finger auf die drei Tasten.\n\nDrücke jetzt die LINKE Taste.",
         "button_check_middle": "Gut. Drücke jetzt die MITTLERE Taste.",
         "button_check_right": "Gut. Drücke jetzt die RECHTE Taste.",
-        "lab_refresher_2_mri": "Heute beginnen die Reisen wieder so, wie du sie gelernt hast. Welche Reise am Anfang 100 wert ist, kann aber anders sein als beim letzten Mal: Das siehst du gleich auf einer Übersicht.\n\nDu antwortest mit drei Tasten:\nrechter Zeigefinger (blau) = linkes Bild\nrechter Mittelfinger (gelb) = rechtes Bild\nlinker Zeigefinger = mittleres Bild\nDu hast {t_probe} Sekunden Zeit.\n\nZuerst prüfen wir kurz die Tasten.",
-        "button_check_left_mri": "TASTEN-CHECK\n\nBitte drücke die blaue Taste unter deinem rechten Zeigefinger.\n\n(linkes Bild)",
-        "button_check_middle_mri": "Gut. Jetzt die Taste unter deinem linken Zeigefinger.\n\n(mittleres Bild)",
+        "lab_refresher_2_mri": "Heute beginnen die Reisen wieder so, wie du sie gelernt hast. Welche Reise am Anfang 100 wert ist, kann aber anders sein als beim letzten Mal: Das siehst du gleich auf einer Übersicht.\n\nDu antwortest mit drei Tasten:\nlinker Zeigefinger (rot) = linkes Bild\nrechter Zeigefinger (blau) = mittleres Bild\nrechter Mittelfinger (gelb) = rechtes Bild\nDu hast {t_probe} Sekunden Zeit.\n\nZuerst prüfen wir kurz die Tasten.",
+        "button_check_left_mri": "TASTEN-CHECK\n\nBitte drücke die rote Taste unter deinem linken Zeigefinger.\n\n(linkes Bild)",
+        "button_check_middle_mri": "Gut. Jetzt die blaue Taste unter deinem rechten Zeigefinger.\n\n(mittleres Bild)",
         "button_check_right_mri": "Gut. Jetzt die gelbe Taste unter deinem rechten Mittelfinger.\n\n(rechtes Bild)",
         "lab_refresher_2_meg": "Heute beginnen die Reisen wieder so, wie du sie gelernt hast. Welche Reise am Anfang 100 wert ist, kann aber anders sein als beim letzten Mal: Das siehst du gleich auf einer Übersicht.\n\nDu antwortest mit drei Tasten:\nlinke Taste = linkes Bild\nmittlere Taste = mittleres Bild\nrechte Taste = rechtes Bild\nDu hast {t_probe} Sekunden Zeit.\n\nZuerst prüfen wir kurz die Tasten.",
         "button_check_left_meg": "TASTEN-CHECK\n\nBitte drücke die linke Taste.\n\n(linkes Bild)",

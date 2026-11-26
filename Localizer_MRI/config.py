@@ -41,9 +41,13 @@ DRY_RUN_SCALE = 0.02        # --dry-run multiplies every duration by this
 # stays as a layout fallback only (the one key a German layout swaps; no other button sends it).
 # 2026-11-05: the main task's MRI answers now follow this same pattern (b left, z right, r the
 # third answer, there the middle picture), so a button means the same in both MRI tasks.
-KEY_LEFT = ("b", "j")            # left picture
-KEY_RIGHT = ("z", "y", "k")      # right picture
-KEY_NEITHER = ("r", "l")         # neither picture
+# 2026-11-26 (user): the two index fingers choose the pictures, each on its own side, and the
+# right middle finger says neither: r (red, left index) = left picture, b (blue, right index) =
+# right picture, z (yellow, right middle) = neither. Before: b left, z right, r neither. The main
+# task changed the same day (r left, b middle, z right).
+KEY_LEFT = ("r", "j")            # left picture: red, left index
+KEY_RIGHT = ("b", "k")           # right picture: blue, right index
+KEY_NEITHER = ("z", "y", "l")    # neither picture: yellow, right middle
 KEY_CONTINUE = ("b", "z", "y", "r", "g", "space")   # participant-paced screens (any button, as RepChanges)
 # after this block the anatomical scan and the field maps (2026-11-17): a screen that only the
 # experimenter's space ends, so the scanner's pulses during those scans cannot start anything

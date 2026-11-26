@@ -437,10 +437,12 @@ CONTINUE_TEXT_KEY = "press_space"   # the footer on self-paced screens (the scan
 # with z ONLY as a layout fallback (a German layout is the one place y and z swap; no other
 # button sends y). Any button or the space bar advances a screen, as in RepChanges; no letters
 # under the options.
-MRI_OPTION_KEYS = (("b",), ("r",), ("z", "y"))     # left, middle, right option
-# the button check asks for them in RepChanges' order (blue, yellow, left index), as the MRI
-# localizer's check: option indices left, right, middle
-MRI_BUTTON_CHECK_ORDER = (0, 2, 1)
+# 2026-11-26 (user): the three fingers lie in the order of the pictures. r (red, left index) =
+# LEFT, b (blue, right index) = MIDDLE, z (yellow, right middle) = RIGHT. Before: b left, r
+# middle, z right. The MRI localizer changed the same day (r left, b right, z neither).
+MRI_OPTION_KEYS = (("r",), ("b",), ("z", "y"))     # left, middle, right option
+# the button check asks for them from left to right (2026-11-26): option indices
+MRI_BUTTON_CHECK_ORDER = (0, 1, 2)
 MRI_OPTION_LABELS = ("", "", "")
 MRI_CONTINUE_KEYS = ("b", "z", "y", "r", "g", "space")
 # MEG response box (--button-box, 2026-10-14): its buttons are read next to the keyboard (J, K, L

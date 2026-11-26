@@ -20,16 +20,16 @@ INSTRUCTIONS = [
     "Ab und zu kommt ein Test mit zwei Bildern. Wähle das Bild, das zu dem Bild direkt davor "
     "passt. Das kann genau dasselbe Bild sein oder ein anderes Bild desselben Aliens, "
     "Raumschiffs, Planeten oder Schatzes.\n\n"
-    "Rechter Zeigefinger: linkes Bild\n"
-    "Rechter Mittelfinger: rechtes Bild\n"
-    "Linker Zeigefinger: keines der beiden Bilder passt",
+    "Linker Zeigefinger (rot): linkes Bild\n"
+    "Rechter Zeigefinger (blau): rechtes Bild\n"
+    "Rechter Mittelfinger (gelb): keines der beiden Bilder passt",
 ]
 
 CHECK_INTRO = "Wir testen kurz die Tasten."
 BUTTON_CHECK = {
-    "check_left": "Bitte drücke die Taste unter deinem rechten Zeigefinger.\n\n(linkes Bild)",
-    "check_right": "Bitte drücke die Taste unter deinem rechten Mittelfinger.\n\n(rechtes Bild)",
-    "check_neither": "Bitte drücke die Taste unter deinem linken Zeigefinger.\n\n(keines der beiden Bilder)",
+    "check_left": "Bitte drücke die rote Taste unter deinem linken Zeigefinger.\n\n(linkes Bild)",
+    "check_right": "Bitte drücke die blaue Taste unter deinem rechten Zeigefinger.\n\n(rechtes Bild)",
+    "check_neither": "Bitte drücke die gelbe Taste unter deinem rechten Mittelfinger.\n\n(keines der beiden Bilder)",
 }
 
 READY = ("Sehr gut, es kann losgehen.\n\n"
