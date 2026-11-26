@@ -101,7 +101,7 @@ joins back to it.
 | `scan_pause` | `field_maps` | MRI main task only (since 2026-11-17): right after run 3, before its break screen and overview, the screen announcing the field maps; only the experimenter's space ends it (`response`), so scanner pulses cannot start run 4; own block `scans` (block 0) |
 | `resting_start` | `fixation` | MEG main task only, at the very start of a session from block 1 (since 2026-11-17): the fixation cross of the resting recording, shown right after the start dialog; `duration` = until the experimenter's space; own block `resting` (block 0), `trial_type` resting; MEG code 90 |
 | `resting_end` | | the experimenter's space that ends the resting fixation; MEG code 91 |
-| `rest_readout` | | the rest window, fixation only (20 s in fMRI, 5 s online and in MEG) |
+| `rest_readout` | | the rest window, fixation only (5 s online and in MEG; in fMRI the row's `rest_dur`, 19 to 23 s, since 2026-11-26, exactly 20 s before) |
 | `probe` | the three options in display order, `a\|b\|c` | the probe screen; `duration` is its actual time up (reaction time plus the 0.4 s highlight, or the full 8 s window on a miss); the cue is `probe_cue_video`, the prompt follows from `probe_type` and `language` |
 | `response` | the options again; `response`, `rt`, `correct` filled | the key press |
 | `no_response` | the options again | the window ran out with no press |

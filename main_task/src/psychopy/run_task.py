@@ -1169,7 +1169,8 @@ def run_trial(pres, trial, run_number, phase, schedule_number, is_practice):
 
     # --- rest window: ADDED after the trial's last gap; fixation only, nothing preloaded ---
     if trial["break_20s"]:
-        rest = cfg.T_REST_PRACTICE if is_practice else cfg.T_REST
+        # the MRI's rest is jittered and read from the row (rest_dur, 2026-11-26), never drawn here
+        rest = cfg.T_REST_PRACTICE if is_practice else (trial.get("rest_dur") or cfg.T_REST)
         onset, dur = pres.show_fixation(rest, cfg.MARKER_CODES["rest"], "rest")
         rec["onset_rest"] = f"{onset - pres.t0:.4f}"
         rec["dur_rest"] = f"{dur:.4f}"
@@ -1916,7 +1917,7 @@ def main():
         "main_task_feedback": cfg.MAIN_TASK_FEEDBACK,
         "timings": {
             "T_VIDEO": cfg.T_VIDEO, "T_OUTCOME": cfg.T_OUTCOME, "AMOUNT_DELAY": cfg.AMOUNT_DELAY,
-            "T_REST": cfg.T_REST,
+            "T_REST": cfg.T_REST, "T_REST_RANGE": cfg.T_REST_RANGE,
             "T_PROBE": cfg.T_PROBE, "GAP_MEAN": cfg.GAP_MEAN,
             "GAP_RANGE": list(cfg.GAP_RANGE), "CLIP_GAP_EXTRA": cfg.CLIP_GAP_EXTRA,
             "ITI_STRICT_BALANCE": cfg.ITI_STRICT_BALANCE,

@@ -160,6 +160,8 @@ def load_schedule(schedule_number, validate=True):
         raise ScheduleError(f"{path.name}: no precomputed ITIs ({', '.join(ITI_COLUMNS)}); "
                             "run make_itis.py. Jitter is never drawn at run time for a session set.")
     for block, run_trials in run_lists:      # the run number IS the schedule's block number
+        for trial in run_trials:
+            trial["rest_dur"] = stored_rest(trial, f"{path.name} trial {trial['trial']}")
         if stored:                           # read, never drawn (make_itis.py, 2026-11-05)
             for trial in run_trials:
                 trial["start_gap"], trial["gaps"] = stored_itis(trial["raw"], n_events(trial),
@@ -196,6 +198,30 @@ def stored_itis(raw, n, where):
     return start, gaps
 
 
+REST_COLUMN = "rest_dur"
+
+
+def stored_rest(trial, where):
+    """The trial's precomputed rest length (make_itis.py, 2026-11-26: the MRI's jittered rest) or
+       None where the schedule has none and cfg.T_REST applies. In the set whose rest is jittered
+       (cfg.REST_JITTER_SETS, with its profile's cfg.T_REST_RANGE) every rested trial must carry
+       a value inside the range: it is never drawn at run time."""
+    value = trial["raw"].get(REST_COLUMN, "")
+    if value in ("", None):
+        if trial["break_20s"] and cfg.T_REST_RANGE and cfg.SESSION_SET in cfg.REST_JITTER_SETS:
+            raise ScheduleError(f"{where}: no precomputed rest length ({REST_COLUMN}); run make_itis.py")
+        return None
+    if not trial["break_20s"]:
+        raise ScheduleError(f"{where}: {REST_COLUMN} on a trial without a rest")
+    try:
+        rest = float(value)
+    except ValueError as exc:
+        raise ScheduleError(f"{where}: {REST_COLUMN} unreadable ({exc})")
+    if cfg.T_REST_RANGE and not cfg.T_REST_RANGE[0] - 1e-6 <= rest <= cfg.T_REST_RANGE[1] + 1e-6:
+        raise ScheduleError(f"{where}: {REST_COLUMN} {rest} outside {cfg.T_REST_RANGE}")
+    return rest
+
+
 def load_intro_itis():
     """<schedule dir>/intro_itis.json (make_itis.py) or None for the Prolific set."""
     import json
@@ -215,7 +241,7 @@ def trial_duration(trial, is_practice=False):
             + (cfg.AMOUNT_DELAY if trial["kind"] in cfg.AMOUNT_DELAY_KINDS else 0.0))
     dur = stim + sum(trial["gaps"]) + trial.get("start_gap", 0.0)
     if trial["break_20s"]:
-        dur += cfg.T_REST_PRACTICE if is_practice else cfg.T_REST
+        dur += cfg.T_REST_PRACTICE if is_practice else (trial.get("rest_dur") or cfg.T_REST)
     if trial["probe"]:
         dur += cfg.T_PROBE
         # the feedback screen after a response, when it is switched on for this block

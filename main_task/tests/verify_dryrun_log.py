@@ -80,6 +80,7 @@ if mismatch:
 
 # 2. rendering rules per trial
 rest_secs = set()
+rest_by_trial = []      # (trial, measured, scheduled rest_dur or None)
 for src in sched:
     t = by_trial.get(src["trial"])
     if t is None:
@@ -112,6 +113,7 @@ for src in sched:
     for r in rest:
         if val(r["stimulus"]) is not None: fails.append(f"trial {tn}: rest carries stimulus {r['stimulus']}")
         rest_secs.add(round(float(r["duration"]), 3))
+        rest_by_trial.append((tn, float(r["duration"]), float(src["rest_dur"]) if src.get("rest_dur") else None))
     if (src["probe"] == "1") != bool(probe): fails.append(f"trial {tn}: probe presence {bool(probe)} != schedule probe {src['probe']}")
     if src.get("probe_slot") == "followup" and not rest: fails.append(f"trial {tn}: follow-up trial has no rest")
     if probe and probe[0]["stimulus"] != src["probe_options"]: fails.append(f"trial {tn}: options {probe[0]['stimulus']} != {src['probe_options']}")
@@ -177,7 +179,18 @@ for b in blocks_from_events(events):
     if lead and not 0.0 <= lead[0] < 0.1:
         fails.append(f"block {b['block']}: lead-in {lead[0]:.3f} s after the trigger, not within 0.1 s")
 
-if rest_secs:
+if rest_by_trial and all(want is not None for _, _, want in rest_by_trial):
+    # the MRI's jittered rest (2026-11-26): every rest lasts what its schedule row says (rest_dur)
+    tol = 0.02 * max(1, scale * 50)
+    off = [(tn, got, want) for tn, got, want in rest_by_trial if abs(got - want * scale) > tol]
+    if off: fails.append(f"{len(off)} rests differ from the row's rest_dur, e.g. trial {off[0][0]}: "
+                         f"{off[0][1]:.3f} s, want {off[0][2] * scale:.3f}")
+    wants = [w for _, _, w in rest_by_trial]
+    if not (min(wants) >= 19.0 - 1e-6 and max(wants) <= 23.0 + 1e-6):
+        fails.append(f"scheduled rests outside 19 to 23 s: {min(wants)} to {max(wants)}")
+    print(f"rest length in the log: jittered, read from the schedule ({min(wants):.2f} to {max(wants):.2f} s, "
+          f"mean {sum(wants) / len(wants):.2f} s) -> mri; all {len(wants)} as scheduled: {not off}")
+elif rest_secs:
     lo_r, hi_r = min(rest_secs), max(rest_secs)
     if hi_r - lo_r > 0.03: fails.append(f"rest durations vary by more than a frame: {lo_r} to {hi_r}")
     mean_r = sum(rest_secs) / len(rest_secs)

@@ -141,6 +141,7 @@ TIMING_PROFILES = {
         "LONG_ISI": None,               # no long ISI outside the scanner
         "LONG_ISI_RANGE": None,
         "T_REST": 5.0,
+        "T_REST_RANGE": None,
         "LONGEST_GAP_BEFORE_OUTCOME": False,
         # added to every gap that FOLLOWS A CLIP (not the one after the outcome), on top of the
         # drawn value: those gaps run [1.0, 1.5] s, mean 1.25 (2026-09-24)
@@ -154,6 +155,10 @@ TIMING_PROFILES = {
         "LONG_ISI": 3.0,
         "LONG_ISI_RANGE": (2.5, 3.5),
         "T_REST": 20.0,
+        # the rest is jittered (2026-11-26, user): makeITI(T_REST, T_REST_RANGE) per block over
+        # its rests, precomputed by make_itis.py into the schedule column rest_dur (never under
+        # 19 s, never over 23 s); T_REST is the draw's mean
+        "T_REST_RANGE": (19.0, 23.0),
         "LONGEST_GAP_BEFORE_OUTCOME": False,   # superseded by the random long-ISI slot
         "CLIP_GAP_EXTRA": 0.0,
     },
@@ -167,6 +172,7 @@ TIMING_PROFILES = {
         "LONG_ISI": 3.0,
         "LONG_ISI_RANGE": (2.5, 3.5),
         "T_REST": 5.0,
+        "T_REST_RANGE": None,
         "LONGEST_GAP_BEFORE_OUTCOME": False,
         "CLIP_GAP_EXTRA": 0.0,
     },
@@ -231,6 +237,8 @@ CLIP_GAP_EXTRA = 0.5        # see TIMING_PROFILES
 LONG_ISI = None
 LONG_ISI_RANGE = None
 T_REST = 5.0
+T_REST_RANGE = None         # (min, max) where the rest is jittered (the MRI), see TIMING_PROFILES
+REST_JITTER_SETS = ("mri",)  # the session sets whose schedules carry rest_dur (make_itis.py)
 TIMING_PROFILE = DEFAULT_TIMING_PROFILE
 GAP_MAX_DEVIATION = 0.01
 
