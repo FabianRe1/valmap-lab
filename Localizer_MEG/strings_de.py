@@ -7,9 +7,7 @@ braces are filled in by run_localizer.py.
 FOOTER_CONTINUE = "Weiter mit einer beliebigen Taste"
 
 INSTRUCTIONS = [
-    "Willkommen im MEG!\n\n"
-    "Bitte stelle sicher, dass du bequem sitzt. Jetzt ist der letzte Moment, in dem du deine "
-    "Position noch verändern kannst.",
+    "Willkommen im MEG!",
 
     "Es ist wichtig, dass dein Kopf so still wie möglich bleibt. Die Qualität der Daten leidet "
     "sehr unter Kopfbewegungen und könnte deine Daten für uns unbrauchbar machen.\n\n"

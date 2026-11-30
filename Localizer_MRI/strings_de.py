@@ -7,9 +7,7 @@ Fields in braces are filled in by run_localizer.py.
 FOOTER_CONTINUE = "Weiter mit einer beliebigen Taste"
 
 INSTRUCTIONS = [
-    "Willkommen im Scanner!\n\n"
-    "Bitte stelle sicher, dass du bequem liegst. Jetzt ist der letzte Moment, in dem du deine "
-    "Position noch verändern kannst.",
+    "Willkommen im Scanner!",
 
     "Es ist wichtig, dass dein Kopf so still wie möglich liegt. Die Qualität der Daten leidet "
     "sehr unter Kopfbewegungen und könnte deine Daten für uns unbrauchbar machen.",
